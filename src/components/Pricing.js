@@ -1,3 +1,5 @@
+/* eslint-disable no-undef */
+import React, { useState } from "react";
 
 
 const pricingPlans = [
@@ -63,41 +65,52 @@ const MembershipForm = ({ plan, onSuccess }) => {
   );
 };
 
-const Pricing = ({ openModal }) => (
-  <section id="pricing" className="pricing-section">
-    <h2>Membership Plans</h2>
-    <div className="pricing-list">
-      {pricingPlans.map((plan, idx) => (
-        <div
-          className={`pricing-card${plan.name === 'Standard' ? ' popular' : ''}`}
-          key={plan.name}
-        >
-          <h3>{plan.name}</h3>
-          <p className="price">{plan.price}</p>
-          <ul>
-            {plan.features.map((f,i) => <li key={i}>{f}</li>)}
-          </ul>
-          <div className="pricing-actions">
-            <button
-              onClick={() => openModal(<MembershipForm plan={plan} />)}
-            >Join Now</button>
-            <button
-              onClick={() => openModal(
-                <div style={{textAlign:'center'}}>
-                  <h2>{plan.name} Plan</h2>
-                  <p style={{fontSize:'2rem',color:'#ffb300'}}>{plan.price}</p>
-                  <ul style={{textAlign:'left',display:'inline-block'}}>
-                    {plan.features.map((f,i) => <li key={i}>{f}</li>)}
-                  </ul>
-                  <p style={{marginTop:'1rem'}}>{plan.details}</p>
-                </div>
-              )}
-            >View Details</button>
+const Pricing = ({ openModal }) => {
+  if (typeof openModal !== 'function') {
+    console.error('openModal prop is required and must be a function.');
+    return (
+      <section id="pricing" className="pricing-section">
+        <h2>Membership Plans</h2>
+        <p style={{color:'red'}}>Error: openModal prop is missing or invalid.</p>
+      </section>
+    );
+  }
+  return (
+    <section id="pricing" className="pricing-section">
+      <h2>Membership Plans</h2>
+      <div className="pricing-list">
+        {pricingPlans.map((plan, idx) => (
+          <div
+            className={`pricing-card${plan.name === 'Monthly' ? ' popular' : ''}`}
+            key={plan.name}
+          >
+            <h3>{plan.name}</h3>
+            <p className="price">{plan.price}</p>
+            <ul>
+              {plan.features.map((f,i) => <li key={i}>{f}</li>)}
+            </ul>
+            <div className="pricing-actions">
+              <button
+                onClick={() => openModal(<MembershipForm plan={plan} />)}
+              >Join Now</button>
+              <button
+                onClick={() => openModal(
+                  <div style={{textAlign:'center'}}>
+                    <h2>{plan.name} Plan</h2>
+                    <p style={{fontSize:'2rem',color:'#ffb300'}}>{plan.price}</p>
+                    <ul style={{textAlign:'left',display:'inline-block'}}>
+                      {plan.features.map((f,i) => <li key={i}>{f}</li>)}
+                    </ul>
+                    <p style={{marginTop:'1rem'}}>{plan.details}</p>
+                  </div>
+                )}
+              >View Details</button>
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
-  </section>
-);
+        ))}
+      </div>
+    </section>
+  );
+};
 
 export default Pricing;
